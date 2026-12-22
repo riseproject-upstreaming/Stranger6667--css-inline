@@ -46,6 +46,7 @@ jobs:
           path: dist
 
   macos-x86_64:
+    if: false
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -69,6 +70,7 @@ jobs:
           path: dist
 
   macos-universal:
+    if: false
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
@@ -276,13 +278,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-22.04, macos-15-intel]
+        os: [ubuntu-22.04]
         target: [x86_64, aarch64]
         python-version:
           - "3.11"
-        exclude:
-          - os: macos-15-intel
-            target: aarch64
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
