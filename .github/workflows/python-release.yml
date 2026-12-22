@@ -6,6 +6,7 @@ on:
       - python-v*
   # Builds every wheel without publishing: `release` runs only for tags.
   workflow_dispatch:
+  pull_request:
 
 defaults:
   run:

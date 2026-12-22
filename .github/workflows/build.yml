@@ -17,6 +17,8 @@ env:
 jobs:
   commitsar:
     name: Verify commit messages
+    # Skip in fork CI: fork-only {debug} commits are dropped before upstream submission
+    if: false
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     steps:
@@ -919,6 +921,8 @@ jobs:
         run: cargo llvm-cov report --lcov --output-path lcov.info
 
       - name: Upload coverage to Codecov
+        # Skip in fork CI: riseproject-upstreaming fork has no CODECOV_TOKEN
+        if: false
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
